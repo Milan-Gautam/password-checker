@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>real crack</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f2f5f9;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px -10px rgba(0,10,30,0.2), 0 8px 20px rgba(0,0,0,0.06);
+      padding: 2rem 1.8rem 2.2rem;
+      transition: all 0.2s;
+    }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: #121826;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    h2 span {
+      background: #eaeef4;
+      padding: 0.2rem 1rem 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #1e2c42;
+      letter-spacing: 0.2px;
+    }
+
+    .input-field {
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4a5a72;
+      margin-bottom: 0.5rem;
+    }
+
+    #password {
+      width: 100%;
+      background: #f2f6fd;
+      border: 2px solid #d9e2ef;
+      border-radius: 60px;
+      padding: 1.2rem 1.6rem;
+      font-size: 1.2rem;
+      outline: none;
+      transition: 0.15s;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    #password:focus {
+      border-color: #1e3c72;
+      background: #ffffff;
+    }
+
+    .real-time-panel {
+      background: #11161f;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      margin: 1.8rem 0 1.5rem;
+      color: white;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.03);
+    }
+
+    .real-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a0b3d9;
+      font-size: 0.9rem;
+      font-weight: 450;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.4rem;
+    }
+
+    .real-label span:last-child {
+      background: #23304b;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #b7cef0;
+    }
+
+    #crackDisplay {
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+      word-break: break-word;
+    }
+
+    .crack-note {
+      color: #7b90bb;
+      font-size: 0.9rem;
+      border-top: 1px solid #25304a;
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .charset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      background: #f0f5fe;
+      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.95rem;
+      color: #1f2b41;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 20px;
+      background: #cbd6e8;
+      transition: background 0.15s;
+    }
+
+    .dot.active {
+      background: #1d4ed8;
+      box-shadow: 0 0 8px #2563eb;
+    }
+
+    .bottom-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .length-indicator {
+      background: #eef3fc;
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 500;
+      color: #152032;
+      font-size: 0.95rem;
+    }
+
+    .entropy {
+      color: #264d9c;
+      font-weight: 500;
+    }
+
+    button {
+      background: #dde5f2;
+      border: none;
+      border-radius: 60px;
+      padding: 0.6rem 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1b2b45;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid transparent;
+      margin-left: auto;
+    }
+
+    button:hover {
+      background: #cbd8ec;
+      border-color: #98aecf;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      color: #68758e;
+      font-size: 0.8rem;
+    }
+
+    .guesses {
+      background: #ecf1f9;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem 1rem; }
+      #crackDisplay { font-size: 2.4rem; }
+      .charset-row { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>
+    ⏱️ Real crack
+    <span>GPU 1e11/s</span>
+  </h2>
+
+  <div class="input-field">
+    <label for="password">password</label>
+    <input type="text" id="password" placeholder="Type something..." autofocus spellcheck="false">
+  </div>
+
+  <!-- REAL TIME display (dark panel) -->
+  <div class="real-time-panel">
+    <div class="real-label">
+      <span>time to crack (offline, fast GPU)</span>
+      <span>RTX 4090 • 100B/s</span>
+    </div>
+    <div id="crackDisplay">—</div>
+    <div class="crack-note">
+      <span id="entropyBits">0 bits entropy</span>
+      <span id="combinations">0 combos</span>
+    </div>
+  </div>
+
+  <!-- active character sets (simple dots) -->
+  <div class="charset-row">
+    <span class="badge"><span class="dot" id="dotLower"></span> a-z</span>
+    <span class="badge"><span class="dot" id="dotUpper"></span> A-Z</span>
+    <span class="badge"><span class="dot" id="dotDigit"></span> 0-9</span>
+    <span class="badge"><span class="dot" id="dotSym"></span> symbols</span>
+    <span class="badge"><span class="dot" id="dotExt"></span> unicode</span>
+  </div>
+
+  <!-- bottom row with clear button and stats -->
+  <div class="bottom-stats">
+    <div class="length-indicator" id="lengthInfo">0 characters</div>
+    <div class="entropy" id="setCount">0 sets</div>
+    <button id="resetBtn">clear</button>
+  </div>
+
+  <div class="footer">
+    <span>⚡ real‑world speed: 100 billion guesses/second</span>
+    <span class="guesses" id="poolSize">—</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const passwordInput = document.getElementById('password');
+    const crackDisplay = document.getElementById('crackDisplay');
+    const entropyBits = document.getElementById('entropyBits');
+    const combinationsSpan = document.getElementById('combinations');
+    const lengthInfo = document.getElementById('lengthInfo');
+    const setCount = document.getElementById('setCount');
+    const poolSizeSpan = document.getElementById('poolSize');
+
+    // dots
+    const dotLower = document.getElementById('dotLower');
+    const dotUpper = document.getElementById('dotUpper');
+    const dotDigit = document.getElementById('dotDigit');
+    const dotSym = document.getElementById('dotSym');
+    const dotExt = document.getElementById('dotExt');
+
+    const resetBtn = document.getElementById('resetBtn');
+
+    // character set detection (real)
+    function detectSets(pwd) {
+      let lower = false, upper = false, digit = false, symbol = false, extended = false;
+
+      for (let ch of pwd) {
+        if (/[a-z]/.test(ch)) lower = true;
+        else if (/[A-Z]/.test(ch)) upper = true;
+        else if (/[0-9]/.test(ch)) digit = true;
+        else {
+          const code = ch.codePointAt(0);
+          if (code <= 0x7F) {
+            // ascii symbol (printable, not alnum)
+            if (!/[a-zA-Z0-9]/.test(ch)) symbol = true;
+          } else {
+            extended = true; // any non-ascii: emoji, accents, etc.
+          }
+        }
+      }
+      return { lower, upper, digit, symbol, extended };
+    }
+
+    // count active sets
+    function activeSetCount(sets) {
+      return (sets.lower ? 1 : 0) + (sets.upper ? 1 : 0) + (sets.digit ? 1 : 0) + (sets.symbol ? 1 : 0) + (sets.extended ? 1 : 0);
+    }
+
+    // get pool size (realistic: symbols 32, extended 100 as moderate)
+    function getPool(sets) {
+      let pool = 0;
+      if (sets.lower) pool += 26;
+      if (sets.upper) pool += 26;
+      if (sets.digit) pool += 10;
+      if (sets.symbol) pool += 32;   // printable ascii symbols
+      if (sets.extended) pool += 100; // unicode chars (common estimate)
+      return pool > 0 ? pool : 1;     // empty fallback (should not be used with length=0)
+    }
+
+    // format time in a realistic way: show exact seconds / minutes / hours / days / years (no 'years' if less than 1)
+    function formatRealTime(seconds) {
+      if (seconds < 0.001) return 'instant';
+      if (seconds < 1) return '< 1 sec';
+
+      const minute = 60;
+      const hour = 3600;
+      const day = 86400;
+      const year = 31557600; // 365.25 days
+
+      if (seconds < minute) return Math.floor(seconds) + ' sec';
+      if (seconds < hour) {
+        let m = Math.floor(seconds / minute);
+        return m + (m === 1 ? ' min' : ' mins');
+      }
+      if (seconds < day) {
+        let h = Math.floor(seconds / hour);
+        return h + (h === 1 ? ' hour' : ' hours');
+      }
+      if (seconds < year) {
+        let d = Math.floor(seconds / day);
+        return d + (d === 1 ? ' day' : ' days');
+      }
+      // years (with one decimal if < 100 years)
+      let y = seconds / year;
+      if (y < 100) {
+        return y.toFixed(1) + ' years';
+      }
+      return Math.floor(y) + ' years';
+    }
+
+    // main update function (real speed 1e11 guesses/sec)
+    function update() {
+      const pwd = passwordInput.value;
+      const len = pwd.length;
+
+      // update length
+      lengthInfo.innerText = len + ' character' + (len !== 1 ? 's' : '');
+
+      // detect sets & update dots
+      const sets = detectSets(pwd);
+      dotLower.className = `dot ${sets.lower ? 'active' : ''}`;
+      dotUpper.className = `dot ${sets.upper ? 'active' : ''}`;
+      dotDigit.className = `dot ${sets.digit ? 'active' : ''}`;
+      dotSym.className = `dot ${sets.symbol ? 'active' : ''}`;
+      dotExt.className = `dot ${sets.extended ? 'active' : ''}`;
+
+      const setCounter = activeSetCount(sets);
+      setCount.innerText = setCounter + (setCounter === 1 ? ' set' : ' sets');
+
+      if (len === 0) {
+        crackDisplay.innerText = '—';
+        entropyBits.innerText = '0 bits entropy';
+        combinationsSpan.innerText = '0 combos';
+        poolSizeSpan.innerText = '—';
+        return;
+      }
+
+      const pool = getPool(sets);
+      poolSizeSpan.innerText = pool + ' chars';
+
+      // entropy bits
+      const entropy = len * Math.log2(pool);
+      entropyBits.innerText = entropy.toFixed(1) + ' bits entropy';
+
+      // combinations (use bigint / safe approach)
+      let combinations;
+      try {
+        combinations = Math.pow(pool, len);
+        if (!isFinite(combinations) || combinations > 1e308) {
+          combinations = 1e308; // effectively infinite
+        }
+      } catch (e) {
+        combinations = Infinity;
+      }
+
+      // real speed: 1e11 guesses/second (100 billion/s)
+      const guessesPerSec = 1e11;
+      let seconds = combinations / guessesPerSec;
+      if (seconds > 1e308) seconds = 1e308; // clamp
+
+      // format combination string (compact)
+      if (combinations === 1e308 || combinations > 1e24) {
+        combinationsSpan.innerText = '> 1e24';
+      } else if (combinations > 1e12) {
+        combinationsSpan.innerText = combinations.toExponential(2) + ' combos';
+      } else {
+        combinationsSpan.innerText = Math.round(combinations).toLocaleString() + ' combos';
+      }
+
+      // update crack display with real formatted time
+      crackDisplay.innerText = formatRealTime(seconds);
+    }
+
+    // reset function
+    function reset() {
+      passwordInput.value = '';
+      update();
+      passwordInput.focus();
+    }
+
+    passwordInput.addEventListener('input', update);
+    resetBtn.addEventListener('click', reset);
+
+    // optional escape to clear
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        reset();
+        e.preventDefault();
+      }
+    });
+
+    // initial update
+    update();
+  })();
+</script>
+</body>
+</html>
